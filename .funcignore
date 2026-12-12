@@ -1,0 +1,13 @@
+.git*
+.venv/
+__pycache__/
+.azurite/
+__azurite*
+__blobstorage__/
+__queuestorage__/
+local.settings.json
+local.settings.example.json
+data/
+evidence/
+tools/
+README.md

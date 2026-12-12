@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "INPUT_CONTAINER": "uploads",
+    "SUMMARY_CONTAINER": "summaries",
+    "CHUNK_ROWS": "500",
+    "DATA_CONNECTION": "AzureWebJobsStorage"
+  }
+}

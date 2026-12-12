@@ -1,0 +1,21 @@
+# Local app settings hold connection strings in real projects - never commit them.
+local.settings.json
+.env
+.env.*
+*.pem
+*.key
+
+.venv/
+__pycache__/
+*.pyc
+.python_packages/
+
+# Azurite emulator state
+.azurite/
+__azurite*
+__blobstorage__/
+__queuestorage__/
+
+# Generated data (regenerate with: python3 data/generate.py)
+data/*.csv
+*.zip
