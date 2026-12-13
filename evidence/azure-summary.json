@@ -1,0 +1,181 @@
+{
+  "rows": 5000,
+  "valid": 4976,
+  "invalid": 24,
+  "invalid_examples": [
+    "ORD-0000028",
+    "ORD-0000237",
+    "ORD-0000359",
+    "ORD-0000770",
+    "ORD-0000860",
+    "ORD-0000998",
+    "ORD-0001578",
+    "ORD-0001675",
+    "ORD-0001956",
+    "ORD-0002110"
+  ],
+  "units": 14763,
+  "revenue": 1801501.76,
+  "by_region": {
+    "Asia": {
+      "orders": 1052,
+      "revenue": 449895.73
+    },
+    "South America": {
+      "orders": 1044,
+      "revenue": 377918.13
+    },
+    "Africa": {
+      "orders": 970,
+      "revenue": 351631.66
+    },
+    "North America": {
+      "orders": 934,
+      "revenue": 314350.95
+    },
+    "Europe": {
+      "orders": 976,
+      "revenue": 307705.29
+    }
+  },
+  "by_category": {
+    "Electronics": {
+      "orders": 1228,
+      "revenue": 1146549.66
+    },
+    "Home": {
+      "orders": 1236,
+      "revenue": 338147.87
+    },
+    "Sports": {
+      "orders": 1266,
+      "revenue": 177651.97
+    },
+    "Books": {
+      "orders": 1246,
+      "revenue": 139152.26
+    }
+  },
+  "by_month": {
+    "2026-09": {
+      "orders": 482,
+      "revenue": 203116.9
+    },
+    "2026-02": {
+      "orders": 445,
+      "revenue": 169328.53
+    },
+    "2026-08": {
+      "orders": 444,
+      "revenue": 166378.17
+    },
+    "2026-01": {
+      "orders": 451,
+      "revenue": 165662.29
+    },
+    "2026-03": {
+      "orders": 486,
+      "revenue": 164800.52
+    },
+    "2026-05": {
+      "orders": 472,
+      "revenue": 163274.01
+    },
+    "2026-04": {
+      "orders": 453,
+      "revenue": 162979.26
+    },
+    "2026-11": {
+      "orders": 410,
+      "revenue": 159123.04
+    },
+    "2026-06": {
+      "orders": 427,
+      "revenue": 156947.22
+    },
+    "2026-10": {
+      "orders": 475,
+      "revenue": 146592.02
+    },
+    "2026-07": {
+      "orders": 431,
+      "revenue": 143299.8
+    }
+  },
+  "by_channel": {
+    "online": {
+      "orders": 1687,
+      "revenue": 631110.16
+    },
+    "store": {
+      "orders": 1676,
+      "revenue": 605789.02
+    },
+    "partner": {
+      "orders": 1613,
+      "revenue": 564602.58
+    }
+  },
+  "by_product": {
+    "Laptop": {
+      "orders": 312,
+      "revenue": 825834.93
+    },
+    "Office chair": {
+      "orders": 399,
+      "revenue": 218136.1
+    },
+    "Monitor": {
+      "orders": 316,
+      "revenue": 203613.31
+    },
+    "Running shoes": {
+      "orders": 439,
+      "revenue": 129243.85
+    },
+    "Coffee maker": {
+      "orders": 413,
+      "revenue": 84574.43
+    },
+    "Headphones": {
+      "orders": 304,
+      "revenue": 71605.14
+    },
+    "Data Pipelines": {
+      "orders": 413,
+      "revenue": 53327.39
+    },
+    "Cloud Computing 101": {
+      "orders": 415,
+      "revenue": 48658.8
+    },
+    "Keyboard": {
+      "orders": 296,
+      "revenue": 45496.28
+    },
+    "Python Basics": {
+      "orders": 418,
+      "revenue": 37166.07
+    },
+    "Desk lamp": {
+      "orders": 424,
+      "revenue": 35437.34
+    },
+    "Yoga mat": {
+      "orders": 405,
+      "revenue": 29101.86
+    },
+    "Water bottle": {
+      "orders": 422,
+      "revenue": 19306.26
+    }
+  },
+  "activity_ms_max": 586.4,
+  "activity_ms_total": 4076.5,
+  "source": "uploads/sales.csv",
+  "chunks": 10,
+  "chunk_rows": 500,
+  "bytes": 383670,
+  "instance_id": "sales-csv-410fef52abc6",
+  "finished_at": "2026-12-13T12:03:54.744138+00:00"
+}

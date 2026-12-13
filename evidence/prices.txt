@@ -1,0 +1,48 @@
+# Azure Retail Prices API, fetched 2026-12-13T12:37:11Z, USD, France Central
+$ curl -sG https://prices.azure.com/api/retail/prices --data-urlencode "$filter=serviceName eq 'Functions' and armRegionName eq 'francecentral'"
+Flex Consumption             Always Ready Baseline                    from            0  0.00000400 per 1 GB Second  (Consumption)
+Flex Consumption             Always Ready Execution Time              from            0  0.00001600 per 1 GB Second  (Consumption)
+Flex Consumption             Always Ready Total Executions            from            0  0.00000400 per 10  (Consumption)
+Flex Consumption             On Demand Execution Time                 from            0  0.00000000 per 1 GB Second  (Consumption)
+Flex Consumption             On Demand Execution Time                 from      100,000  0.00002600 per 1 GB Second  (Consumption)
+Flex Consumption             On Demand Total Executions               from            0  0.00000000 per 10  (Consumption)
+Flex Consumption             On Demand Total Executions               from       25,000  0.00000400 per 10  (Consumption)
+Functions                    Standard Execution Time                  from            0  0.00000000 per 1 GB Second  (Consumption)
+Functions                    Standard Execution Time                  from      400,000  0.00001600 per 1 GB Second  (Consumption)
+Functions                    Standard Total Executions                from            0  0.00000000 per 10  (Consumption)
+Functions                    Standard Total Executions                from      100,000  0.00000200 per 10  (Consumption)
+Premium Functions            Premium Memory Duration                  from            0  0.01320000 per 1 GiB Hour  (Consumption)
+Premium Functions            Premium vCPU Duration                    from            0  0.18500000 per 1 Hour  (Consumption)
+
+# Blob storage (Hot LRS) and queue/table operations used by Durable Functions
+General Block Blob v2  Hot LRS Write Operations                   from         0  0.05900000 per 10K
+General Block Blob v2  LRS List and Create Container Operations   from         0  0.05900000 per 10K
+General Block Blob v2  Hot Read Operations                        from         0  0.00470000 per 10K
+General Block Blob v2  All Other Operations                       from         0  0.00470000 per 10K
+General Block Blob v2  Hot LRS Blob Inventory                     from         0  0.00260000 per 1M
+General Block Blob v2  Index Tags                                 from         0  0.03760000 per 10K/Month
+General Block Blob v2  Hot LRS Data Stored                        from         0  0.01920000 per 1 GB/Month
+General Block Blob v2  Hot LRS Data Stored                        from    51,200  0.01843200 per 1 GB/Month
+General Block Blob v2  Hot LRS Data Stored                        from   512,000  0.01766400 per 1 GB/Month
+Queues v2              LRS Data Stored                            from         0  0.04500000 per 1 GB/Month
+Queues v2              LRS Class 1 Additional IO                  from         0  0.00400000 per 10K
+Queues v2              Class 2 Operations                         from         0  0.00400000 per 10K
+Queues v2              LRS Class 1 Operations                     from         0  0.00400000 per 10K
+Queues v2              LRS Class 2 Additional IO                  from         0  0.00400000 per 10K
+Tables                 List Operations                            from         0  0.00036000 per 10K
+Tables                 LRS Data Stored                            from         0  0.05620000 per 1 GB/Month
+Tables                 Scan Operations                            from         0  0.00036000 per 10K
+Tables                 Delete Operations                          from         0  0.00036000 per 10K
+Tables                 Batch Write Operations                     from         0  0.00036000 per 10K
+Tables                 Write Operations                           from         0  0.00036000 per 10K
+Tables                 Read Operations                            from         0  0.00036000 per 10K
+
+# Event Grid (same API, global meter)
+Event Grid             Standard Event Operations          from         0  0.000000 per 1M  [southafricawest]
+Event Grid             Standard Event Operations          from         0  0.600000 per 1M  [southeastasia3]
+Event Grid             Standard Event Operations          from         1  0.600000 per 1M  [southafricawest]
+Event Grid             Standard Event Operations          from         1  0.750000 per 1M  [usgovarizona]
+Event Grid             Standard MQTT Operations           from         0  0.000000 per 1M  [northcentralus]
+Event Grid             Standard MQTT Operations           from         0  1.000000 per 1M  [israelnorthwest]
+Event Grid             Standard MQTT Operations           from         1  1.000000 per 1M  [northcentralus]
+Event Grid             Standard MQTT Operations           from         1  1.250000 per 1M  [usgovvirginia]

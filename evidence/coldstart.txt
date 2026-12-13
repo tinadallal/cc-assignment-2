@@ -1,0 +1,54 @@
+# All times UTC. App last used 12:04:45 (the 100k-row run). Nothing else touched it between rounds.
+== 2026-12-13T12:05:02Z  warm baseline, app last used 12:04:45Z
+request 1: 200  connect 0.073510s  first byte 0.274019s  total 0.274323s
+request 2: 200  connect 0.059191s  first byte 3.491637s  total 3.491974s
+request 3: 200  connect 0.113454s  first byte 0.295701s  total 0.295935s
+== 2026-12-13T12:40:11Z  after 35 min idle (round 1)
+request 1: 200  connect 0.115518s  first byte 3.417405s  total 3.417741s
+request 2: 200  connect 0.038124s  first byte 3.649024s  total 3.649436s
+request 3: 200  connect 0.050016s  first byte 3.932822s  total 3.933134s
+== 2026-12-13T12:43:19Z  10 requests, 1 s apart, 3 min after round 1 (instance should be warm)
+request 1: 200  dns 0.037875s  connect 0.070721s  tls 0.252007s  first byte 3.439081s  total 3.439431s
+request 2: 200  dns 0.002898s  connect 0.035991s  tls 0.143557s  first byte 0.187721s  total 0.187951s
+request 3: 200  dns 0.002718s  connect 0.042977s  tls 0.147462s  first byte 3.394887s  total 3.395196s
+request 4: 200  dns 0.004361s  connect 0.037791s  tls 0.140893s  first byte 3.154273s  total 3.154540s
+request 5: 200  dns 0.005754s  connect 0.042468s  tls 0.186973s  first byte 3.680236s  total 3.680433s
+request 6: 200  dns 0.185097s  connect 0.228507s  tls 0.364017s  first byte 3.835696s  total 3.835922s
+request 7: 200  dns 0.004298s  connect 0.038885s  tls 0.145128s  first byte 0.195737s  total 0.195944s
+request 8: 200  dns 0.004382s  connect 0.036298s  tls 0.211054s  first byte 3.338597s  total 3.338906s
+request 9: 200  dns 0.002900s  connect 0.053452s  tls 0.216550s  first byte 0.266592s  total 0.266673s
+request 10: 200  dns 0.005857s  connect 0.045083s  tls 0.330010s  first byte 0.405161s  total 0.405380s
+== 2026-12-13T12:44:43Z probe from ACI francecentral (warm, 4 min after round 1)
+request 1: 200  connect 0.022412s  tls 0.072898s  first byte 0.126365s  total 0.126440s
+request 2: 200  connect 0.023660s  tls 0.052809s  first byte 0.099937s  total 0.100014s
+request 3: 200  connect 0.025243s  tls 0.061914s  first byte 0.101953s  total 0.102026s
+request 4: 200  connect 0.017929s  tls 0.053451s  first byte 0.098681s  total 0.098757s
+request 5: 200  connect 0.015504s  tls 0.052169s  first byte 2.950965s  total 2.951038s
+request 6: 200  connect 0.007910s  tls 0.046251s  first byte 0.095853s  total 0.095934s
+request 7: 200  connect 0.005927s  tls 0.041829s  first byte 0.053794s  total 0.053870s
+request 8: 200  connect 0.016172s  tls 0.044706s  first byte 0.110883s  total 0.110959s
+request 9: 200  connect 0.013964s  tls 0.043544s  first byte 3.230003s  total 3.230087s
+request 10: 200  connect 0.012831s  tls 0.040482s  first byte 0.047799s  total 0.047864s
+== 2026-12-13T13:21:16Z probe from ACI (cold: first request after >=35 min idle (round 2))
+request 1: 200  connect 0.015332s  tls 0.056979s  first byte 3.513749s  total 3.513836s
+request 2: 200  connect 0.009795s  tls 0.037715s  first byte 3.460216s  total 3.460295s
+request 3: 200  connect 0.008330s  tls 0.035227s  first byte 3.349909s  total 3.349990s
+request 4: 200  connect 0.015412s  tls 0.043454s  first byte 3.879141s  total 3.879423s
+request 5: 200  connect 0.015002s  tls 0.051482s  first byte 3.143609s  total 3.143715s
+request 6: 200  connect 0.005638s  tls 0.063255s  first byte 0.078266s  total 0.078333s
+request 7: 200  connect 0.014898s  tls 0.065102s  first byte 3.539588s  total 3.539683s
+request 8: 200  connect 0.014746s  tls 0.051031s  first byte 3.157731s  total 3.157811s
+request 9: 200  connect 0.013355s  tls 0.046118s  first byte 3.186007s  total 3.186100s
+request 10: 200  connect 0.087913s  tls 0.119147s  first byte 0.144323s  total 0.144404s
+
+== 2026-12-13T13:21:59Z  from the IE campus laptop, right after the Azure probe (round 2)
+request 1: 200  connect 0.075684s  first byte 0.199185s  total 0.199248s
+request 2: 200  connect 0.034300s  first byte 0.157716s  total 0.157793s
+request 3: 200  connect 0.037345s  first byte 0.190509s  total 0.190732s
+== 2026-12-13T13:56:3xZ  probe from ACI (cold, round 3) - NOT RUN: ACI could not pull curlimages/curl from Docker Hub:
+ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+# So the laptop request below was the first request after 36 min idle: round 3 is a cold sample from the campus network.
+== 2026-12-13T13:57:02Z  from the IE campus laptop - first request after 36 min idle (round 3)
+request 1: 200  connect 0.165901s  first byte 3.543023s  total 3.543415s
+request 2: 200  connect 0.037895s  first byte 3.664136s  total 3.664406s
+request 3: 200  connect 0.040965s  first byte 3.247764s  total 3.248025s

@@ -1,0 +1,68 @@
+# Azure run triggered by Event Grid: blob uploaded at 12:03:46 UTC with
+#   az storage blob upload --account-name stcca2tinadallal -c uploads -f data/sales.csv -n sales.csv --auth-mode login
+# Orchestration status from the Durable Task HTTP API (system key omitted):
+$ curl "https://func-cc-a2-tinadallal.azurewebsites.net/runtime/webhooks/durabletask/instances/sales-csv-410fef52abc6?showHistory=true&code=***"
+{
+  "name": "pipeline",
+  "instanceId": "sales-csv-410fef52abc6",
+  "runtimeStatus": "Completed",
+  "createdTime": "2026-12-13T12:03:51Z",
+  "lastUpdatedTime": "2026-12-13T12:03:54Z",
+  "input": "{\"container\": \"uploads\", \"blob\": \"sales.csv\"}"
+}
+
+history (event, function, scheduled -> completed):
+  2026-12-13T12:03:51.5492942Z  ExecutionStarted     pipeline  
+  2026-12-13T12:03:53.1926558Z  TaskCompleted        split  2026-12-13T12:03:52.3784699+00:00
+  2026-12-13T12:03:53.7644205Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2938026+00:00
+  2026-12-13T12:03:53.765925Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.293852+00:00
+  2026-12-13T12:03:53.864547Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2936836+00:00
+  2026-12-13T12:03:53.9879328Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2939845+00:00
+  2026-12-13T12:03:53.9932133Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2938846+00:00
+  2026-12-13T12:03:54.0521184Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2939085+00:00
+  2026-12-13T12:03:54.0525975Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2939355+00:00
+  2026-12-13T12:03:54.0532834Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2939597+00:00
+  2026-12-13T12:03:54.0533503Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2940339+00:00
+  2026-12-13T12:03:54.0534876Z  TaskCompleted        process_chunk  2026-12-13T12:03:53.2940098+00:00
+  2026-12-13T12:03:54.8308308Z  TaskCompleted        write_summary  2026-12-13T12:03:54.7563417+00:00
+  2026-12-13T12:03:54.8677923Z  ExecutionCompleted     
+
+output (brief):
+{
+  "source": "uploads/sales.csv",
+  "chunks": 10,
+  "rows": 5000,
+  "valid": 4976,
+  "invalid": 24,
+  "revenue": 1801501.76,
+  "activity_ms_total": 4076.5,
+  "activity_ms_max": 586.4,
+  "summary_blob": "summaries/sales.summary.json",
+  "finished_at": "2026-12-13T12:03:54.744138+00:00"
+}
+
+# Second Azure run via Event Grid: 100,000 rows (data/generate.py --rows 100000)
+{
+  "instanceId": "sales-100k-csv-89a165c98b7d",
+  "runtimeStatus": "Completed",
+  "createdTime": "2026-12-13T12:04:30Z",
+  "lastUpdatedTime": "2026-12-13T12:04:43Z",
+  "chunks": 200,
+  "rows": 100000,
+  "valid": 99494,
+  "invalid": 506,
+  "revenue": 36410778.67,
+  "activity_ms_total": 91004.1,
+  "activity_ms_max": 721.1
+}
+
+$ az eventgrid event-subscription show --name uploads --source-resource-id <storage account id>
+{
+  "endpoint": "https://func-cc-a2-tinadallal.azurewebsites.net/runtime/webhooks/blobs",
+  "events": [
+    "Microsoft.Storage.BlobCreated"
+  ],
+  "name": "uploads",
+  "state": "Succeeded",
+  "subject": "/blobServices/default/containers/uploads/"
+}
