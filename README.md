@@ -188,7 +188,7 @@ as locally. The 100,000-row file ran as **200 chunks in 13 s**.
 | Table ops | 1,500 → ~$0 | 15 M × $0.00036/10K = **$0.54** |
 | Blob writes / reads | 300 / 2,700 → $0.003 | 3 M → $17.70; 27 M → $12.69 = **$30.39** |
 | Blob storage (input 384 KB + summary 3 KB per file, kept a month) | 0.04 GB → $0.001 | 387 GB × $0.0192 = **$7.43** |
-| Event Grid events | 100 → free | 1 M × $0.60/M = **$0.60** |
+| Event Grid events | 100 → free | 1 M − 0.1 M = 0.9 M × $0.60/M = **$0.54** |
 | Idle task-hub polling | **$1.16** | (absorbed: instances are busy) |
 | **Total per month** | **≈ $1.17** | **≈ $262** |
 
@@ -278,8 +278,9 @@ The first **technical** limit is the storage account behind the Durable task hub
   `maxConcurrentActivityFunctions = 16` each. That is 1,600 activities in flight at a
   measured 0.45 s each in Azure ≈ 3,500 activities/s.
 
-**Per file**, the design breaks on very large files rather than many files. A 1 GB file is
-about 2.6 M rows, which is 5,200 chunks in **one** orchestration. Its history grows with
+**Per file**, the design breaks on very large files rather than many files. My 5,000-row file
+is 383,670 bytes (≈ 77 bytes a row), so a 1 GB file is about 1,000,000,000 / 77 ≈ 13 M rows,
+which is about 26,000 chunks of 500 rows in **one** orchestration. Its history grows with
 every chunk, and the orchestrator replays the whole history after every batch of results, so
 the work grows quadratically. At that size I would fan out to sub-orchestrations of about
 500 chunks each, or switch to a batch service.
@@ -315,6 +316,7 @@ I used Claude (Anthropic) through Claude Code as an assistant. It helped write t
 function code and tooling, ran the local and Azure tests with me, and helped plan and structure this README. 
 I reviewed the code, the design (fan-out pattern, byte-range splitting, idempotency) and the calculations.
 Every number in Part C comes from my own measurements and the price fetch recorded in `evidence/`.
+A final audit/fix pass of README and evidence consistency was done with an AI coding agent (Claude Code) on 14 Dec 2026.
 
 ## Sources
 
