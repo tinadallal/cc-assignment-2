@@ -311,11 +311,10 @@ traffic; instead it charges per state transition.
 
 ## AI use
 
-I used Claude (Anthropic) through Claude Code as an assistant. It helped write the function
-code and tooling, ran the local and Azure tests with me, and helped draft this README. I
-reviewed the design (fan-out pattern, byte-range splitting, idempotency) and the
-calculations. Every number in Part C comes from my own measurements and the price fetch
-recorded in `evidence/`.
+I used Claude (Anthropic) through Claude Code as an assistant. It helped write the
+function code and tooling, ran the local and Azure tests with me, and helped draft and structure this README. 
+I reviewed the code, the design (fan-out pattern, byte-range splitting, idempotency) and the calculations.
+Every number in Part C comes from my own measurements and the price fetch recorded in `evidence/`.
 
 ## Sources
 
