@@ -161,7 +161,10 @@ as locally. The 100,000-row file ran as **200 chunks in 13 s**.
   and about 7 orchestrator episodes. The orchestrator is replayed each time a batch of
   results arrives; the history shows 6 distinct completion batches plus the start.
 - **Execution time ≈ 7 GB-s.** From the orchestration history, the file is in flight
-  for about 3.5 s (trigger 12:03:51 → completed 12:03:54.87), on one 2 GB instance.
+  for 3.32 s from `ExecutionStarted` 12:03:51.549 to `ExecutionCompleted` 12:03:54.868
+  ([`evidence/azure-orchestration.txt`](evidence/azure-orchestration.txt)), on one 2 GB instance.
+  I round up to 3.5 s because the `on_upload` execution that starts the orchestration runs
+  before `ExecutionStarted` and its duration was not captured, so 3.5 s is a conservative figure.
   Flex bills an *instance* while at least one execution runs on it, so ten activities running
   side by side on one instance are billed once: 3.5 s × 2 GB = 7 GB-s. Billing every activity
   as if alone would give 4.1 s of summed activity time × 2 GB ≈ 8.2 GB-s, so 7 is the right
