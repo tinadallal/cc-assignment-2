@@ -131,6 +131,13 @@ az storage blob upload --account-name $ST -c uploads -f data/sales.csv -n sales.
 az group delete -n $RG --yes --no-wait                     # after capturing evidence
 ```
 
+**Blob trigger log** ([`evidence/azure-blobtrigger-log.txt`](evidence/azure-blobtrigger-log.txt)):
+the 13 Dec deploy had `--disable-app-insights`, so on 14 Dec I redeployed with the same commands
+but without that flag, uploaded `sales.csv` again, and queried the function's own log:
+`Executing 'Functions.on_upload' (Reason='New blob detected(EventGrid): uploads/sales.csv')`,
+then `started pipeline sales-csv-410fef52abc6`, 10 `process_chunk` executions overlapping within
+0.8 s, and `summary written to summaries/sales.summary.json`. I deleted the group afterwards.
+
 **Result in Azure** ([`evidence/azure-orchestration.txt`](evidence/azure-orchestration.txt),
 [`evidence/azure-summary.json`](evidence/azure-summary.json)): blob uploaded at 12:03:46,
 orchestration created 12:03:51, completed 12:03:54, summary written. That is about 8 s from
@@ -163,9 +170,15 @@ as locally. The 100,000-row file ran as **200 chunks in 13 s**.
 - **Execution time ≈ 7 GB-s.** From the orchestration history, the file is in flight
   for 3.32 s from `ExecutionStarted` 12:03:51.549 to `ExecutionCompleted` 12:03:54.868
   ([`evidence/azure-orchestration.txt`](evidence/azure-orchestration.txt)), on one 2 GB instance.
-  I round up to 3.5 s because the `on_upload` execution that starts the orchestration runs
-  before `ExecutionStarted` and its duration was not captured, so 3.5 s is a conservative figure.
-  Flex bills an *instance* while at least one execution runs on it, so ten activities running
+  I rounded that up to 3.5 s to cover the `on_upload` execution that runs before
+  `ExecutionStarted`. A second Azure run on 14 Dec, logged with Application Insights
+  ([`evidence/azure-blobtrigger-log.txt`](evidence/azure-blobtrigger-log.txt)), measured that
+  part: `on_upload` took 615 ms, and the file was in flight for **4.04 s** from `Executing
+  'Functions.on_upload'` (21:52:15.331) to the last orchestrator episode (21:52:19.368). So
+  3.5 s is *not* conservative: at 4.04 s a file costs 8.07 GB-s, and the 1M-file compute line
+  below becomes (8.07 M − 0.1 M) × $0.000026 ≈ **$207** instead of $179.40, a total of
+  **≈ $290** instead of ≈ $262. The table keeps the first run's figure, so read it as about
+  10 % low. Flex bills an *instance* while at least one execution runs on it, so ten activities running
   side by side on one instance are billed once: 3.5 s × 2 GB = 7 GB-s. Billing every activity
   as if alone would give 4.1 s of summed activity time × 2 GB ≈ 8.2 GB-s, so 7 is the right
   order.
@@ -309,6 +322,7 @@ traffic; instead it charges per state transition.
 | `local-summary.json` | The summary written locally |
 | `azure-orchestration.txt` | Azure: Event Grid-triggered runs, Durable history with all chunks scheduled at once, the event subscription |
 | `azure-summary.json` | The summary written in Azure |
+| `azure-blobtrigger-log.txt` | Second Azure run (14 Dec, with Application Insights): the blob-triggered `on_upload` log fired by Event Grid, every activity, the summary |
 | `coldstart.txt` | Every latency measurement, from the campus laptop and from inside Azure |
 | `prices.txt` | Retail prices used in C.1, with the fetch date |
 | `storage-transactions.txt` | Azure Monitor transactions per minute: per-file cost and idle polling |

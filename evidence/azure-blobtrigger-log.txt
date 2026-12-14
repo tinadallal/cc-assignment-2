@@ -1,0 +1,234 @@
+# Second Azure run, 14 Dec 2026 (times UTC): redeployed with the README commands, but WITH
+# Application Insights (the 13 Dec run used --disable-app-insights, so no function log was kept).
+# sales.csv uploaded 21:52:11; the log below is from the blob-triggered function itself.
+
+$ az monitor app-insights query --app <app-id> --analytics-query 'traces | where timestamp > ago(30m) | where operation_Name in ("on_upload","pipeline","split","process_chunk","write_summary") | where message has "Functions." or message has "started pipeline" or message has "summary written" or message has "split " or message has "Trigger Details" | project timestamp, operation_Name, message | order by timestamp asc'
+2026-12-14T21:52:15.3307215Z  on_upload  Executing 'Functions.on_upload' (Reason='New blob detected(EventGrid): uploads/sales.csv', Id=af2cb642-dfbc-4b8e-a73a-6a98d2e6fe7d)
+2026-12-14T21:52:15.3310366Z  on_upload  Trigger Details: MessageId: ae202af6-f8fc-401f-b13f-0382ef73b1aa, DequeueCount: 1, InsertedOn: 2026-12-14T21:52:15.000+00:00, BlobCreated: 2026-12-14T21:52:11.000+00:00, BlobLastModified: 2026-12-14T21:52:11.000+00:00
+2026-12-14T21:52:15.8220927Z  on_upload  started pipeline sales-csv-410fef52abc6 for uploads/sales.csv
+2026-12-14T21:52:15.8248622Z  on_upload  Executed 'Functions.on_upload' (Succeeded, Id=af2cb642-dfbc-4b8e-a73a-6a98d2e6fe7d, Duration=615ms)
+2026-12-14T21:52:17.0199076Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=f32b1bf1-4a4b-4cf6-ba4f-59f3b3d6afef)
+2026-12-14T21:52:17.1114418Z  pipeline  sales-csv-410fef52abc6: Function 'split (Activity)' scheduled. Reason: pipeline. IsReplay: False. State: Scheduled. RuntimeStatus: Pending. HubName: funccca2tinadallal. AppName: func-cc-a2-tinadallal. SlotName: Production. ExtensionVersion: 3.15.3. SequenceNumber: 4. TargetInstanceId: (null).
+2026-12-14T21:52:17.1189996Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=f32b1bf1-4a4b-4cf6-ba4f-59f3b3d6afef, Duration=115ms)
+2026-12-14T21:52:17.2704039Z  split  Executing 'Functions.split' (Reason='(null)', Id=59c0f66e-1c96-476c-b736-86f0caccbe24)
+2026-12-14T21:52:18.0978499Z  split  split sales.csv: 383670 bytes -> 10 chunks of <=500 rows in 822 ms
+2026-12-14T21:52:18.1043946Z  split  Executed 'Functions.split' (Succeeded, Id=59c0f66e-1c96-476c-b736-86f0caccbe24, Duration=839ms)
+2026-12-14T21:52:18.175617Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=986b9af3-0b2c-42ac-88d1-3efb96ba524e)
+2026-12-14T21:52:18.1948339Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=986b9af3-0b2c-42ac-88d1-3efb96ba524e, Duration=22ms)
+2026-12-14T21:52:18.2731775Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=2d1d14b0-3a39-4558-966a-34dc92d5bb83)
+2026-12-14T21:52:18.3385443Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=1f2d99fc-4e3a-41c6-877b-011b52091fa6)
+2026-12-14T21:52:18.345535Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=ad2cffbe-a3ec-46ae-9a72-8d6113533b0d)
+2026-12-14T21:52:18.3546535Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=14bec3cc-d85b-4c6a-85cf-f1144d186576)
+2026-12-14T21:52:18.3655219Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=c41687af-c858-4141-af77-c1749ef16743)
+2026-12-14T21:52:18.3765881Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=15fcd0c9-12a5-4495-9da1-487f95452f2c)
+2026-12-14T21:52:18.443291Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=6471e60c-6efd-493c-9726-e43180333953)
+2026-12-14T21:52:18.473788Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=36995d72-19c7-4e4d-b7c1-90c3a8a3e1a6)
+2026-12-14T21:52:18.5410923Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=ddbd8637-fecc-4ab4-8d57-a5588b890f97)
+2026-12-14T21:52:18.56152Z  process_chunk  Executing 'Functions.process_chunk' (Reason='(null)', Id=73bb400e-1fb2-4c4c-a012-5b894a2b863e)
+2026-12-14T21:52:18.7593944Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=2d1d14b0-3a39-4558-966a-34dc92d5bb83, Duration=486ms)
+2026-12-14T21:52:18.83677Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=ad2cffbe-a3ec-46ae-9a72-8d6113533b0d, Duration=491ms)
+2026-12-14T21:52:18.8603183Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=f937a6bd-7d7f-47fe-bc40-abb08649bfcc)
+2026-12-14T21:52:18.9752873Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=1f2d99fc-4e3a-41c6-877b-011b52091fa6, Duration=636ms)
+2026-12-14T21:52:18.9836462Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=15fcd0c9-12a5-4495-9da1-487f95452f2c, Duration=607ms)
+2026-12-14T21:52:18.9836463Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=14bec3cc-d85b-4c6a-85cf-f1144d186576, Duration=629ms)
+2026-12-14T21:52:18.9858002Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=36995d72-19c7-4e4d-b7c1-90c3a8a3e1a6, Duration=512ms)
+2026-12-14T21:52:18.9861116Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=6471e60c-6efd-493c-9726-e43180333953, Duration=543ms)
+2026-12-14T21:52:18.987362Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=c41687af-c858-4141-af77-c1749ef16743, Duration=622ms)
+2026-12-14T21:52:19.0369418Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=f937a6bd-7d7f-47fe-bc40-abb08649bfcc, Duration=177ms)
+2026-12-14T21:52:19.0709573Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=73bb400e-1fb2-4c4c-a012-5b894a2b863e, Duration=509ms)
+2026-12-14T21:52:19.0730136Z  process_chunk  Executed 'Functions.process_chunk' (Succeeded, Id=ddbd8637-fecc-4ab4-8d57-a5588b890f97, Duration=535ms)
+2026-12-14T21:52:19.0761954Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=48cd6ca7-8e50-43e1-b73d-df490a9a4741)
+2026-12-14T21:52:19.0847013Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=48cd6ca7-8e50-43e1-b73d-df490a9a4741, Duration=8ms)
+2026-12-14T21:52:19.2223917Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=c016b1ed-8657-45c8-a19f-6028d4c34456)
+2026-12-14T21:52:19.2314687Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=c016b1ed-8657-45c8-a19f-6028d4c34456, Duration=9ms)
+2026-12-14T21:52:19.2493788Z  write_summary  Executing 'Functions.write_summary' (Reason='(null)', Id=54375517-722f-4f5b-b78b-39b1a9624e6d)
+2026-12-14T21:52:19.3167356Z  write_summary  summary written to summaries/sales.summary.json
+2026-12-14T21:52:19.3171363Z  write_summary  Executed 'Functions.write_summary' (Succeeded, Id=54375517-722f-4f5b-b78b-39b1a9624e6d, Duration=68ms)
+2026-12-14T21:52:19.3469075Z  pipeline  Executing 'Functions.pipeline' (Reason='(null)', Id=947e675f-75b6-4950-912c-975ff2b57e09)
+2026-12-14T21:52:19.3678113Z  pipeline  Executed 'Functions.pipeline' (Succeeded, Id=947e675f-75b6-4950-912c-975ff2b57e09, Duration=21ms)
+
+$ az eventgrid event-subscription list --source-resource-id <storage-id> --query "[].{name:name,state:provisioningState,types:filter.includedEventTypes[0]}" -o tsv
+uploads	Succeeded	Microsoft.Storage.BlobCreated
+
+$ az storage blob download --account-name stcca2tinadallal -c summaries -n sales.summary.json --auth-mode login -f /dev/stdout
+{
+  "rows": 5000,
+  "valid": 4976,
+  "invalid": 24,
+  "invalid_examples": [
+    "ORD-0000028",
+    "ORD-0000237",
+    "ORD-0000359",
+    "ORD-0000770",
+    "ORD-0000860",
+    "ORD-0000998",
+    "ORD-0001578",
+    "ORD-0001675",
+    "ORD-0001956",
+    "ORD-0002110"
+  ],
+  "units": 14763,
+  "revenue": 1801501.76,
+  "by_region": {
+    "Asia": {
+      "orders": 1052,
+      "revenue": 449895.73
+    },
+    "South America": {
+      "orders": 1044,
+      "revenue": 377918.13
+    },
+    "Africa": {
+      "orders": 970,
+      "revenue": 351631.66
+    },
+    "North America": {
+      "orders": 934,
+      "revenue": 314350.95
+    },
+    "Europe": {
+      "orders": 976,
+      "revenue": 307705.29
+    }
+  },
+  "by_category": {
+    "Electronics": {
+      "orders": 1228,
+      "revenue": 1146549.66
+    },
+    "Home": {
+      "orders": 1236,
+      "revenue": 338147.87
+    },
+    "Sports": {
+      "orders": 1266,
+      "revenue": 177651.97
+    },
+    "Books": {
+      "orders": 1246,
+      "revenue": 139152.26
+    }
+  },
+  "by_month": {
+    "2026-09": {
+      "orders": 482,
+      "revenue": 203116.9
+    },
+    "2026-02": {
+      "orders": 445,
+      "revenue": 169328.53
+    },
+    "2026-08": {
+      "orders": 444,
+      "revenue": 166378.17
+    },
+    "2026-01": {
+      "orders": 451,
+      "revenue": 165662.29
+    },
+    "2026-03": {
+      "orders": 486,
+      "revenue": 164800.52
+    },
+    "2026-05": {
+      "orders": 472,
+      "revenue": 163274.01
+    },
+    "2026-04": {
+      "orders": 453,
+      "revenue": 162979.26
+    },
+    "2026-11": {
+      "orders": 410,
+      "revenue": 159123.04
+    },
+    "2026-06": {
+      "orders": 427,
+      "revenue": 156947.22
+    },
+    "2026-10": {
+      "orders": 475,
+      "revenue": 146592.02
+    },
+    "2026-07": {
+      "orders": 431,
+      "revenue": 143299.8
+    }
+  },
+  "by_channel": {
+    "online": {
+      "orders": 1687,
+      "revenue": 631110.16
+    },
+    "store": {
+      "orders": 1676,
+      "revenue": 605789.02
+    },
+    "partner": {
+      "orders": 1613,
+      "revenue": 564602.58
+    }
+  },
+  "by_product": {
+    "Laptop": {
+      "orders": 312,
+      "revenue": 825834.93
+    },
+    "Office chair": {
+      "orders": 399,
+      "revenue": 218136.1
+    },
+    "Monitor": {
+      "orders": 316,
+      "revenue": 203613.31
+    },
+    "Running shoes": {
+      "orders": 439,
+      "revenue": 129243.85
+    },
+    "Coffee maker": {
+      "orders": 413,
+      "revenue": 84574.43
+    },
+    "Headphones": {
+      "orders": 304,
+      "revenue": 71605.14
+    },
+    "Data Pipelines": {
+      "orders": 413,
+      "revenue": 53327.39
+    },
+    "Cloud Computing 101": {
+      "orders": 415,
+      "revenue": 48658.8
+    },
+    "Keyboard": {
+      "orders": 296,
+      "revenue": 45496.28
+    },
+    "Python Basics": {
+      "orders": 418,
+      "revenue": 37166.07
+    },
+    "Desk lamp": {
+      "orders": 424,
+      "revenue": 35437.34
+    },
+    "Yoga mat": {
+      "orders": 405,
+      "revenue": 29101.86
+    },
+    "Water bottle": {
+      "orders": 422,
+      "revenue": 19306.26
+    }
+  },
+  "activity_ms_max": 605.9,
+  "activity_ms_total": 4336.1,
+  "source": "uploads/sales.csv",
+  "chunks": 10,
+  "chunk_rows": 500,
+  "bytes": 383670,
+  "instance_id": "sales-csv-410fef52abc6",
+  "finished_at": "2026-12-14T21:52:19.221537+00:00"
+}
